@@ -1,0 +1,31 @@
+Previous task: Develop a straightforward personal expense tracker application with the following stack:
+
+• Frontend: React (Vite) + shadcn/ui + Tailwind CSS
+• Backend: FastAPI
+• Database: PostgreSQL
+• Authentication: Auth0 with automatic user provisioning (user appears in DB after first successful login)
+
+Required features:
+- Add expense (amount, description, category, date)
+- Quick categories (Food, Transport, Entertainment, Bills, Shopping, Other + user can add custom ones)
+- Monthly overview: total spent + breakdown by category (simple bar/pie chart – can use Recharts or similar lightweight lib)
+- List/filter expenses by month, category, or search by description
+- Delete and edit existing expenses
+- Simple balance view (optional: ability to set monthly budget and show progress)
+
+Nice-to-have:
+- Recurring expenses (mark expense as monthly → auto-create next month)
+- Dark mode support (shadcn handles this nicely)
+
+Feedback to address:
+## Runtime Issues Detected
+
+**Overall Health:** degraded
+
+**Container Errors:**
+
+`workflow-e7aa2076b3504779-tunnel-6646446958-wd59d` (2 errors, 0 warnings):
+  - failed to sufficiently increase receive buffer size (was: 208 kiB, wanted: 7168 kiB, got: 416 kiB). See https://github.com/quic-go/quic-go/wiki/UDP-Buffer-Sizes for details.
+  - E:workflow-e7aa2076b3504779 TUNNEL_TARGET:http://workflow-e7aa2076b3504779-workspace:8080]
+
+Please address the feedback and improve the implementation.

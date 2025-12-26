@@ -1,0 +1,186 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DependencyAnalysisResult",
+  "description": "Result of dependency analysis performed by Claude Code\n\nThis structured output describes what dependencies are needed for a task and provides an installation script.",
+  "type": "object",
+  "required": [
+    "dependenciesNeeded",
+    "reasoning"
+  ],
+  "properties": {
+    "dependenciesNeeded": {
+      "description": "Whether any dependencies are needed for this task",
+      "type": "boolean"
+    },
+    "installationScriptContent": {
+      "description": "Complete installation script ready to execute Should handle all packages and be idempotent",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "languagePackages": {
+      "description": "Language-specific packages (npm, pip, cargo, etc.)",
+      "default": [],
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/LanguagePackage"
+      }
+    },
+    "reasoning": {
+      "description": "Reasoning for why these dependencies are needed",
+      "type": "string"
+    },
+    "systemPackages": {
+      "description": "System-level packages (apt, yum, brew, etc.)",
+      "default": [],
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/SystemPackage"
+      }
+    }
+  },
+  "definitions": {
+    "LanguageEcosystem": {
+      "description": "Language package ecosystem",
+      "oneOf": [
+        {
+          "description": "Node.js npm packages",
+          "type": "string",
+          "enum": [
+            "NPM"
+          ]
+        },
+        {
+          "description": "Python pip packages",
+          "type": "string",
+          "enum": [
+            "PIP"
+          ]
+        },
+        {
+          "description": "Rust cargo packages",
+          "type": "string",
+          "enum": [
+            "CARGO"
+          ]
+        },
+        {
+          "description": "Ruby gem packages",
+          "type": "string",
+          "enum": [
+            "GEM"
+          ]
+        },
+        {
+          "description": "PHP composer packages",
+          "type": "string",
+          "enum": [
+            "COMPOSER"
+          ]
+        }
+      ]
+    },
+    "LanguagePackage": {
+      "description": "A language-specific package to be installed",
+      "type": "object",
+      "required": [
+        "ecosystem",
+        "justification",
+        "name"
+      ],
+      "properties": {
+        "ecosystem": {
+          "description": "Language ecosystem this package belongs to",
+          "allOf": [
+            {
+              "$ref": "#/definitions/LanguageEcosystem"
+            }
+          ]
+        },
+        "justification": {
+          "description": "Explanation of why this package is needed",
+          "type": "string"
+        },
+        "name": {
+          "description": "Package name (e.g., \"requests\", \"lodash\", \"serde\")",
+          "type": "string"
+        },
+        "version": {
+          "description": "Specific version if required (e.g., \"^1.2.3\", \"~>2.0\")",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "PackageManager": {
+      "description": "Package manager for system-level packages",
+      "oneOf": [
+        {
+          "description": "Debian/Ubuntu apt package manager",
+          "type": "string",
+          "enum": [
+            "APT"
+          ]
+        },
+        {
+          "description": "Alpine apk package manager",
+          "type": "string",
+          "enum": [
+            "APK"
+          ]
+        },
+        {
+          "description": "RedHat/CentOS yum package manager",
+          "type": "string",
+          "enum": [
+            "YUM"
+          ]
+        },
+        {
+          "description": "macOS Homebrew package manager",
+          "type": "string",
+          "enum": [
+            "BREW"
+          ]
+        }
+      ]
+    },
+    "SystemPackage": {
+      "description": "A system-level package to be installed via package manager",
+      "type": "object",
+      "required": [
+        "justification",
+        "name",
+        "packageManager"
+      ],
+      "properties": {
+        "justification": {
+          "description": "Explanation of why this package is needed",
+          "type": "string"
+        },
+        "name": {
+          "description": "Package name (e.g., \"build-essential\", \"git\", \"curl\")",
+          "type": "string"
+        },
+        "packageManager": {
+          "description": "Package manager to use for installation",
+          "allOf": [
+            {
+              "$ref": "#/definitions/PackageManager"
+            }
+          ]
+        },
+        "version": {
+          "description": "Specific version if required (e.g., \"2.34.1\")",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    }
+  }
+}

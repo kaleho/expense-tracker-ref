@@ -1,0 +1,63 @@
+You are evaluating whether a coding task was completed successfully. Respond in a structured format.
+
+ORIGINAL TASK:
+Develop a straightforward personal expense tracker application with the following stack:
+
+• Frontend: React (Vite) + shadcn/ui + Tailwind CSS
+• Backend: FastAPI
+• Database: PostgreSQL
+• Authentication: Auth0 with automatic user provisioning (user appears in DB after first successful login)
+
+Required features:
+- Add expense (amount, description, category, date)
+- Quick categories (Food, Transport, Entertainment, Bills, Shopping, Other + user can add custom ones)
+- Monthly overview: total spent + breakdown by category (simple bar/pie chart – can use Recharts or similar lightweight lib)
+- List/filter expenses by month, category, or search by description
+- Delete and edit existing expenses
+- Simple balance view (optional: ability to set monthly budget and show progress)
+
+Nice-to-have:
+- Recurring expenses (mark expense as monthly → auto-create next month)
+- Dark mode support (shadcn handles this nicely)
+
+FILES MODIFIED:
+README.md
+.artifacts/
+.env.example
+.gitignore
+API_REFERENCE.md
+ARCHITECTURE.md
+CHANGELOG.md
+DEPLOYMENT_CHECKLIST.md
+DEPLOYMENT_CHECKLIST_VERIFIED.md
+DEPLOYMENT_FIXES.md
+DEPLOYMENT_FIXES_SUMMARY.md
+DEPLOYMENT_NOTES.md
+FIXES_APPLIED.md
+QUICK_START.md
+RUNTIME_FIXES.md
+RUNTIME_FIXES_COMPLETED.md
+RUNTIME_FIX_SUMMARY.md
+RUNTIME_IMPROVEMENTS.md
+SETUP.md
+backend/
+docker-compose.yml
+frontend/
+nginx/
+start.sh
+verify-deployment.sh
+
+EXECUTION OUTPUT:
+
+
+TEST RESULTS:
+No test framework detected
+
+
+Evaluate the task completion and respond with:
+PASSED: yes or no
+CONFIDENCE: 0.0-1.0
+ISSUES: (list any issues, one per line starting with -)
+SUGGESTIONS: (list any suggestions, one per line starting with -)
+FEEDBACK: (brief overall feedback)
+
